@@ -1,0 +1,856 @@
+<title>Who Really Broke the Planet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f5f1ea;
+    --bg-card: #fcfcfb;
+    --ink: #1a1a2e;
+    --ink-secondary: #4a4a5a;
+    --ink-muted: #7a7a88;
+    --accent: #2a78d6;
+    --border: #d8d4cb;
+    --pull-bg: #1a1a2e;
+    --pull-fg: #f5f1ea;
+    --chart-surface: #fcfcfb;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --s4: #eda100;
+    --s5: #e87ba4;
+    --highlight: rgba(42,120,214,0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0d0d;
+      --bg-card: #1a1a19;
+      --ink: #e8e6df;
+      --ink-secondary: #c3c2b7;
+      --ink-muted: #898781;
+      --accent: #3987e5;
+      --border: #2c2c2a;
+      --pull-bg: #f5f1ea;
+      --pull-fg: #1a1a2e;
+      --chart-surface: #1a1a19;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #898781;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --highlight: rgba(57,135,229,0.1);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0d0d;
+    --bg-card: #1a1a19;
+    --ink: #e8e6df;
+    --ink-secondary: #c3c2b7;
+    --ink-muted: #898781;
+    --accent: #3987e5;
+    --border: #2c2c2a;
+    --pull-bg: #f5f1ea;
+    --pull-fg: #1a1a2e;
+    --chart-surface: #1a1a19;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --highlight: rgba(57,135,229,0.1);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    line-height: 1.7;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin: 0 0 1.2rem;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .hero .deck {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 600px;
+  }
+  .hero .byline {
+    margin-top: 1.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  /* --- Body text --- */
+  .article p {
+    font-size: 1.05rem;
+    margin: 0 0 1.5rem;
+    color: var(--ink-secondary);
+  }
+  .article h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3.5rem 0 1rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .article h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  /* --- Pull quote --- */
+  .pull-quote {
+    background: var(--pull-bg);
+    color: var(--pull-fg);
+    padding: 2rem 2.2rem;
+    margin: 2.5rem -1rem;
+    border-radius: 3px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+  .pull-quote .attr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+    opacity: 0.7;
+  }
+
+  /* --- Chart containers --- */
+  .chart-block {
+    background: var(--chart-surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem 1.5rem 1.2rem;
+    margin: 2rem -0.5rem 2.5rem;
+    overflow-x: auto;
+  }
+  .chart-block .chart-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem;
+  }
+  .chart-block .chart-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0 0 1.5rem;
+  }
+  .chart-block .chart-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--grid);
+  }
+  .chart-block .chart-source a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* --- Horizontal bar chart --- */
+  .hbar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .hbar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 50px;
+    align-items: center;
+    gap: 10px;
+    min-height: 28px;
+  }
+  .hbar-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .hbar-track {
+    height: 20px;
+    background: var(--grid);
+    border-radius: 0 4px 4px 0;
+    position: relative;
+    overflow: visible;
+  }
+  .hbar-fill {
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    transition: width 0.6s ease;
+  }
+  .hbar-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* --- Proportional / waffle-like block --- */
+  .proportion-row {
+    display: flex;
+    gap: 2px;
+    height: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+  }
+  .proportion-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #fff;
+    min-width: 32px;
+    transition: flex 0.5s ease;
+  }
+
+  /* --- Stat callout --- */
+  .stat-row {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 140px;
+    padding: 1.2rem;
+    background: var(--highlight);
+    border-radius: 4px;
+    text-align: center;
+  }
+  .stat-card .stat-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .stat-card .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+    line-height: 1.35;
+  }
+
+  /* --- Legend --- */
+  .legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* --- Stacked comparison --- */
+  .compare-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 1rem 0;
+  }
+  .compare-item-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .compare-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .compare-bar-track {
+    flex: 1;
+    height: 24px;
+    background: var(--grid);
+    border-radius: 0 4px 4px 0;
+    position: relative;
+  }
+  .compare-bar-fill {
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .compare-bar-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* --- Timeline --- */
+  .timeline-chart {
+    position: relative;
+    height: 200px;
+    margin: 1rem 0;
+    border-left: 1px solid var(--baseline);
+    border-bottom: 1px solid var(--baseline);
+    padding: 0 0 0 0;
+  }
+  .timeline-axis {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    padding-top: 6px;
+    padding-left: 1px;
+  }
+
+  /* --- Footnotes --- */
+  .footnotes {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .footnotes h3 {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .footnotes p, .footnotes a {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  .footnotes a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-word;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 600px) {
+    .article { padding: 2rem 1rem 4rem; }
+    .pull-quote { margin: 2rem -0.5rem; padding: 1.5rem; font-size: 1.05rem; }
+    .chart-block { margin: 1.5rem -0.5rem; padding: 1.2rem 1rem; }
+    .hbar-row { grid-template-columns: 100px 1fr 45px; }
+    .stat-row { gap: 0.75rem; }
+    .stat-card .stat-value { font-size: 1.6rem; }
+  }
+</style>
+
+<article class="article">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Data Essay</div>
+    <h1>Who Really Broke the Planet?</h1>
+    <p class="deck">You were told to use paper straws, turn off the lights, and feel guilty about the planet. The data tells a different story about who is actually responsible — and who is paying for it.</p>
+    <div class="byline">Sources: Oxfam, CDP, UNEP, Our World in Data &middot; September 2026</div>
+  </header>
+
+  <!-- SECTION 1: THE EMISSIONS GAP -->
+  <h2>The 1% emit more than the bottom 66% combined</h2>
+
+  <p>In 2023, Oxfam published a landmark finding: the richest 1% of humanity produces the same carbon emissions as the poorest 66% — roughly 5 billion people. Not slightly more. Not "their fair share." The <em>same amount</em>. A person from the richest 0.1% emits over 800 kg of CO₂ every single day. Someone in the bottom 50% emits about 2 kg.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Share of global carbon emissions by income group</div>
+    <div class="chart-subtitle">Percentage of total global CO₂ emissions, 2019</div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s1)"></span> Richest 10%</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s2)"></span> Middle 40%</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s3)"></span> Poorest 50%</div>
+    </div>
+
+    <div class="proportion-row">
+      <div class="proportion-seg" style="flex:50; background:var(--s1);">50%</div>
+      <div class="proportion-seg" style="flex:42; background:var(--s2);">42%</div>
+      <div class="proportion-seg" style="flex:8; background:var(--s3);">8%</div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:6px; font-family:'IBM Plex Mono',monospace;">
+      <span>~770 million people</span>
+      <span>~3.1 billion</span>
+      <span>~3.9 billion</span>
+    </div>
+
+    <div class="chart-source">Source: Oxfam "Climate Equality" report, 2023 · <a href="https://www.oxfam.org/en/press-releases/richest-1-emit-much-planet-heating-pollution-two-thirds-humanity">oxfam.org</a></div>
+  </div>
+
+  <p>But here's what makes it absurd: it's the bottom 50% who are told to conserve. To take shorter showers, to switch off standby lights, to feel the weight of climate guilt. The top 10% — responsible for half of all emissions — are the ones funding the campaigns telling you to change.</p>
+
+  <!-- STAT CALLOUT -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-value">800 kg</div>
+      <div class="stat-label">CO₂ per day<br>richest 0.1%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">2 kg</div>
+      <div class="stat-label">CO₂ per day<br>poorest 50%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">400×</div>
+      <div class="stat-label">the gap between<br>the two</div>
+    </div>
+  </div>
+
+  <p class="chart-source" style="text-align:center; border:none; padding:0; margin-top:-0.5rem; margin-bottom:2rem;">Source: Oxfam, 2025 · <a href="https://www.oxfamamerica.org/press/a-person-from-the-richest-01-produces-more-carbon-pollution-in-a-day-than-someone-in-the-bottom-50-produces-all-year/" style="color:var(--text-muted); font-size:0.65rem;">oxfamamerica.org</a></p>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    "Housing prices are sky-high, I can't afford AC, and yet I'm told I'm the one heating the planet. I've never been to the beach, but somehow the rising sea levels are my fault."
+    <div class="attr">— Vietnamese netizen, translated from the original comment</div>
+  </div>
+
+  <!-- SECTION 2: BP INVENTED YOUR GUILT -->
+  <h2>BP invented your guilt in 2003</h2>
+
+  <p>The "personal carbon footprint" — the idea that <em>you</em> are individually responsible for climate change — was not a scientific concept. It was an advertising campaign. In 2003, oil giant BP, working with agency Ogilvy & Mather, launched a campaign asking people on the street: "What's your carbon footprint?" They released a carbon footprint calculator. The message was clear: the problem is <em>you</em>.</p>
+
+  <p>It worked. The phrase exploded in usage. Meanwhile, just 100 fossil fuel companies are responsible for 71% of all industrial greenhouse gas emissions since 1988.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Who is actually emitting?</div>
+    <div class="chart-subtitle">Share of global industrial GHG emissions, 1988–2015</div>
+
+    <div class="hbar-chart">
+      <div class="hbar-row">
+        <div class="hbar-label">100 fossil fuel companies</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:71%; background:var(--s1);"></div></div>
+        <div class="hbar-value">71%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Everyone else</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:29%; background:var(--grid); border:1px solid var(--baseline);"></div></div>
+        <div class="hbar-value">29%</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.2rem; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+      The top 10 producers alone — Saudi Aramco, Gazprom, ExxonMobil, Shell, BP, Chevron and others — account for 26% of all fossil fuel emissions.
+    </div>
+
+    <div class="chart-source">Source: CDP Carbon Majors Report, 2017 · <a href="https://www.cdp.net/en/press-releases/new-report-shows-just-100-companies-are-source-of-over-70-of-emissions">cdp.net</a></div>
+  </div>
+
+  <!-- SECTION 3: PRIVATE JETS -->
+  <h2>Your motorbike vs. their private jet</h2>
+
+  <p>Private jets emit 2 tonnes of CO₂ per hour — roughly a quarter of the average person's <em>annual</em> output in a single flight. Per passenger, they pollute 50× more than a train and 14× more than a commercial flight. And private jet emissions rose 46% in just five years.</p>
+
+  <p>Yet the policy discussion always seems to land on your vehicle. Your old motorbike. Your traffic congestion.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">CO₂ emissions per passenger per kilometer</div>
+    <div class="chart-subtitle">Grams of CO₂ per passenger-km by transport mode</div>
+
+    <div class="hbar-chart">
+      <div class="hbar-row">
+        <div class="hbar-label">Private jet</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:100%; background:var(--s2);"></div></div>
+        <div class="hbar-value">1,300 g</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Domestic flight</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:17.5%; background:var(--s4);"></div></div>
+        <div class="hbar-value">228 g</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Commercial flight</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:9.8%; background:var(--s1);"></div></div>
+        <div class="hbar-value">128 g</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Car (avg.)</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:8.5%; background:var(--s3);"></div></div>
+        <div class="hbar-value">112 g</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Motorbike</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:5.6%; background:var(--s3);"></div></div>
+        <div class="hbar-value">72 g</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Train</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:2.9%; background:var(--s3);"></div></div>
+        <div class="hbar-value">37 g</div>
+      </div>
+    </div>
+
+    <div class="chart-source">Source: Airport Technology, IEA, European Environment Agency · <a href="https://www.airport-technology.com/features/how-bad-are-private-jets-for-the-environment/">airport-technology.com</a></div>
+  </div>
+
+  <p>Only 0.003% of the world's population uses private aviation. But those flights produce 15.6 million metric tons of CO₂ annually. One person flying private regularly produces 500× the carbon of the global average person.</p>
+
+  <!-- SECTION 4: THE STRAW CON -->
+  <h2>The great straw con</h2>
+
+  <p>Remember the sea turtle with a straw in its nose? That 2015 video launched a global crusade against plastic straws. Paper straws replaced plastic ones. Consumers paid more. Everyone felt good.</p>
+
+  <p>Here's the number nobody talked about: plastic straws make up <strong>0.025%</strong> of ocean plastic.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">What's actually in the ocean?</div>
+    <div class="chart-subtitle">Breakdown of ocean plastic pollution by source</div>
+
+    <div class="hbar-chart">
+      <div class="hbar-row">
+        <div class="hbar-label">Fishing gear</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:66.7%; background:var(--s1);"></div></div>
+        <div class="hbar-value">20%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Packaging</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:53.3%; background:var(--s2);"></div></div>
+        <div class="hbar-value">16%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Industrial pellets</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:40%; background:var(--s4);"></div></div>
+        <div class="hbar-value">12%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Other consumer items</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:33.3%; background:var(--s3);"></div></div>
+        <div class="hbar-value">10%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label" style="font-weight:600;">Straws</div>
+        <div class="hbar-track">
+          <div class="hbar-fill" style="width:0.83%; background:var(--s5); min-width:3px;"></div>
+        </div>
+        <div class="hbar-value" style="font-weight:600;">0.025%</div>
+      </div>
+    </div>
+
+    <div class="chart-source">Source: National Geographic, Our World in Data, Ocean Conservancy · <a href="https://earth.org/data_visualization/the-anti-plastic-straw-phenomenon/">earth.org</a></div>
+  </div>
+
+  <p>Global plastic production hasn't slowed. It doubled in the last two decades — reaching 450 million metric tons by 2025 — and is projected to hit 680 Mt by 2040. The straw campaign changed nothing about the plastic crisis. But it gave consumers the <em>feeling</em> they were doing something, and it gave corporations the cover to keep producing.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Global plastic production keeps climbing</div>
+    <div class="chart-subtitle">Million metric tons per year</div>
+
+    <svg viewBox="0 0 640 220" style="width:100%; height:auto; display:block;">
+      <!-- Grid lines -->
+      <line x1="50" y1="20" x2="620" y2="20" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="70" x2="620" y2="70" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="120" x2="620" y2="120" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="170" x2="620" y2="170" stroke="var(--grid)" stroke-width="1"/>
+      <!-- Baseline -->
+      <line x1="50" y1="190" x2="620" y2="190" stroke="var(--baseline)" stroke-width="1"/>
+
+      <!-- Y axis labels -->
+      <text x="45" y="24" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">700</text>
+      <text x="45" y="74" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">500</text>
+      <text x="45" y="124" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">300</text>
+      <text x="45" y="174" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">100</text>
+
+      <!-- Area fill -->
+      <path d="M80,170 L175,155 L270,140 L365,120 L460,95 L555,75 L555,190 L80,190 Z"
+            fill="var(--s1)" opacity="0.1"/>
+
+      <!-- Line -->
+      <polyline points="80,170 175,155 270,140 365,120 460,95 555,75"
+                fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Dots with surface rings -->
+      <circle cx="80" cy="170" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="80" cy="170" r="4" fill="var(--s1)"/>
+      <circle cx="175" cy="155" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="175" cy="155" r="4" fill="var(--s1)"/>
+      <circle cx="270" cy="140" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="270" cy="140" r="4" fill="var(--s1)"/>
+      <circle cx="365" cy="120" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="365" cy="120" r="4" fill="var(--s1)"/>
+      <circle cx="460" cy="95" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="460" cy="95" r="4" fill="var(--s1)"/>
+      <circle cx="555" cy="75" r="5" fill="var(--chart-surface)" stroke="none"/>
+      <circle cx="555" cy="75" r="4" fill="var(--s1)"/>
+
+      <!-- Straw ban annotation -->
+      <line x1="175" y1="155" x2="175" y2="195" stroke="var(--s5)" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="175" y="208" text-anchor="middle" fill="var(--s5)" font-family="'IBM Plex Mono',monospace" font-size="9">Turtle video</text>
+
+      <!-- End label -->
+      <text x="560" y="68" fill="var(--text-primary)" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500">450 Mt</text>
+
+      <!-- Start label -->
+      <text x="74" y="164" fill="var(--text-secondary)" font-family="'IBM Plex Mono',monospace" font-size="10" text-anchor="end">150 Mt</text>
+
+      <!-- X axis labels -->
+      <text x="80" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2000</text>
+      <text x="175" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2015</text>
+      <text x="270" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2018</text>
+      <text x="365" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2020</text>
+      <text x="460" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2023</text>
+      <text x="555" y="204" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2025</text>
+    </svg>
+
+    <div class="chart-source">Source: Our World in Data, Statista · <a href="https://ourworldindata.org/grapher/global-plastics-production">ourworldindata.org</a></div>
+  </div>
+
+  <!-- SECTION 5: WATER -->
+  <h2>Your 20 years of saving water vs. one celebrity lawn</h2>
+
+  <p>During California's severe drought, Kim Kardashian exceeded her water budget by 232,000 gallons <em>in a single month</em>. Kourtney exceeded hers by 101,000 gallons. They were among 1,600 customers issued notices — but their excess alone could supply an average American household for over 4 years.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Monthly water usage: celebrities vs. average households</div>
+    <div class="chart-subtitle">Gallons, June 2022 (California drought)</div>
+
+    <div class="hbar-chart">
+      <div class="hbar-row">
+        <div class="hbar-label">Kim K. excess</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:100%; background:var(--s2);"></div></div>
+        <div class="hbar-value">232,000</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Kourtney K. excess</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:43.5%; background:var(--s4);"></div></div>
+        <div class="hbar-value">101,000</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Avg. US household<br><span style="font-size:0.72rem; color:var(--text-muted);">(monthly total, not excess)</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:3.4%; background:var(--s3); min-width:3px;"></div></div>
+        <div class="hbar-value">~7,800</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+      Kim Kardashian's excess alone — not her total usage, just the overage — equals 30 months of an average American household's water.
+    </div>
+
+    <div class="chart-source">Source: Las Virgenes Municipal Water District, Rolling Stone · <a href="https://www.rollingstone.com/culture/culture-news/kardashian-los-angeles-county-drought-water-limits-las-virgenes-1234579804/">rollingstone.com</a></div>
+  </div>
+
+  <!-- SECTION 6: RESOURCE INEQUALITY -->
+  <h2>Who consumes, who pays</h2>
+
+  <p>A 2025 study in Nature Sustainability found that the top 10% of consumers account for 36% of all household material footprints — metals, fossil fuels, biomass. The bottom 50% account for 18%. The richest 10% are responsible for up to 67% of global environmental damage, including biodiversity loss and resource overshoot.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Global resource consumption by income group</div>
+    <div class="chart-subtitle">Share of total household material footprint</div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s1)"></span> Top 10%</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s2)"></span> Middle 40%</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--s3)"></span> Bottom 50%</div>
+    </div>
+
+    <div class="compare-stack">
+      <div>
+        <div class="compare-item-label">Material consumption</div>
+        <div class="proportion-row" style="height:36px;">
+          <div class="proportion-seg" style="flex:36; background:var(--s1);">36%</div>
+          <div class="proportion-seg" style="flex:46; background:var(--s2);">46%</div>
+          <div class="proportion-seg" style="flex:18; background:var(--s3);">18%</div>
+        </div>
+      </div>
+      <div>
+        <div class="compare-item-label">Environmental damage</div>
+        <div class="proportion-row" style="height:36px;">
+          <div class="proportion-seg" style="flex:67; background:var(--s1);">67%</div>
+          <div class="proportion-seg" style="flex:28; background:var(--s2);">28%</div>
+          <div class="proportion-seg" style="flex:5; background:var(--s3);">5%</div>
+        </div>
+      </div>
+      <div>
+        <div class="compare-item-label">Population share</div>
+        <div class="proportion-row" style="height:36px;">
+          <div class="proportion-seg" style="flex:10; background:var(--s1); font-size:0.65rem;">10%</div>
+          <div class="proportion-seg" style="flex:40; background:var(--s2);">40%</div>
+          <div class="proportion-seg" style="flex:50; background:var(--s3);">50%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-source">Source: Nature Sustainability, 2025 · <a href="https://www.nature.com/articles/s41893-025-01726-2">nature.com</a></div>
+  </div>
+
+  <!-- SECTION 7: GEN Z BURDEN -->
+  <h2>And then they blame Gen Z for not having kids</h2>
+
+  <p>Home prices have risen 423% since 1985. Wages grew 216% over the same period — roughly half. 67% of Gen Z adults report struggling to cover housing. Only 27% own a home, compared to 70%+ of boomers. A third spend half their monthly income on rent alone.</p>
+
+  <p>These are the people being told they're selfish for not starting families, irresponsible for not saving the planet, and lazy for not buying homes.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">Housing costs outpaced wages 2:1</div>
+    <div class="chart-subtitle">Growth since 1985 (indexed to 100)</div>
+
+    <svg viewBox="0 0 640 220" style="width:100%; height:auto; display:block;">
+      <!-- Grid -->
+      <line x1="50" y1="20" x2="600" y2="20" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="63" x2="600" y2="63" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="106" x2="600" y2="106" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="149" x2="600" y2="149" stroke="var(--grid)" stroke-width="1"/>
+      <line x1="50" y1="190" x2="600" y2="190" stroke="var(--baseline)" stroke-width="1"/>
+
+      <!-- Y axis -->
+      <text x="45" y="24" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">523</text>
+      <text x="45" y="67" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">423</text>
+      <text x="45" y="110" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">316</text>
+      <text x="45" y="153" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">216</text>
+      <text x="45" y="194" text-anchor="end" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">100</text>
+
+      <!-- Housing line (steeper) -->
+      <path d="M80,190 L190,170 L300,140 L410,100 L520,63"
+            fill="none" stroke="var(--s2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Wage line (flatter) -->
+      <path d="M80,190 L190,178 L300,168 L410,158 L520,149"
+            fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- End dots with surface rings -->
+      <circle cx="520" cy="63" r="5" fill="var(--chart-surface)"/><circle cx="520" cy="63" r="4" fill="var(--s2)"/>
+      <circle cx="520" cy="149" r="5" fill="var(--chart-surface)"/><circle cx="520" cy="149" r="4" fill="var(--s1)"/>
+
+      <!-- End labels -->
+      <text x="530" y="58" fill="var(--text-primary)" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500">Home prices +423%</text>
+      <text x="530" y="153" fill="var(--text-primary)" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500">Wages +216%</text>
+
+      <!-- Gap annotation -->
+      <line x1="518" y1="68" x2="518" y2="144" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="512" y="110" text-anchor="end" fill="var(--s5)" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="500">2× gap</text>
+
+      <!-- X axis -->
+      <text x="80" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">1985</text>
+      <text x="190" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">1995</text>
+      <text x="300" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2005</text>
+      <text x="410" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2015</text>
+      <text x="520" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="'IBM Plex Mono',monospace" font-size="10">2022</text>
+    </svg>
+
+    <div class="chart-source">Source: Scotsman Guide, Due.com · <a href="https://due.com/the-new-american-dream-why-millennials-and-gen-z-cant-afford-homes/">due.com</a></div>
+  </div>
+
+  <div class="chart-block">
+    <div class="chart-title">Homeownership rate by generation</div>
+    <div class="chart-subtitle">Percentage of adults who own a home</div>
+
+    <div class="hbar-chart">
+      <div class="hbar-row">
+        <div class="hbar-label">Baby Boomers</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:78.9%; background:var(--s1);"></div></div>
+        <div class="hbar-value">71%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Gen X</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:77.8%; background:var(--s1);"></div></div>
+        <div class="hbar-value">70%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label">Millennials</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:56.7%; background:var(--s4);"></div></div>
+        <div class="hbar-value">51%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-label" style="font-weight:600;">Gen Z</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:30%; background:var(--s2);"></div></div>
+        <div class="hbar-value" style="font-weight:600;">27%</div>
+      </div>
+    </div>
+
+    <div class="chart-source">Source: Credit Karma, NMP · <a href="https://nationalmortgageprofessional.com/news/gen-z-hit-hardest-housing-costs-squeeze-us-households">nationalmortgageprofessional.com</a></div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="pull-quote">
+    "3% of the ultra-rich use 65% of resources, then campaign for the other 97% to conserve. Conserve for what? So they can use what we saved?"
+    <div class="attr">— Vietnamese netizen, translated from the original comment</div>
+  </div>
+
+  <h2>The pattern</h2>
+
+  <p>Across every dataset, the pattern is the same: a small group consumes at an extraordinary scale, then the cost — financial, moral, and environmental — is distributed to everyone else. The "carbon footprint" was an ad campaign by an oil company. The plastic straw ban addressed 0.025% of the problem. Celebrity water waste during droughts dwarfs decades of ordinary conservation. And the generation bearing the heaviest economic burden is blamed for not doing enough.</p>
+
+  <p>People aren't waking up to something new. They're just doing what the data already showed: looking at who's actually holding the match, instead of who's being told to stop breathing.</p>
+
+  <!-- SOURCES -->
+  <div class="footnotes">
+    <h3>Sources & References</h3>
+    <p><a href="https://www.oxfam.org/en/press-releases/richest-1-emit-much-planet-heating-pollution-two-thirds-humanity">Oxfam "Climate Equality" Report, 2023</a> — Richest 1% emit as much as poorest 66%</p>
+    <p><a href="https://www.oxfamamerica.org/press/a-person-from-the-richest-01-produces-more-carbon-pollution-in-a-day-than-someone-in-the-bottom-50-produces-all-year/">Oxfam, 2025</a> — Richest 0.1% daily emissions vs. poorest 50%</p>
+    <p><a href="https://www.cdp.net/en/press-releases/new-report-shows-just-100-companies-are-source-of-over-70-of-emissions">CDP Carbon Majors Report, 2017</a> — 100 companies responsible for 71% of emissions</p>
+    <p><a href="https://www.nature.com/articles/s41893-025-01726-2">Nature Sustainability, 2025</a> — Top 10% consumers and material footprint inequality</p>
+    <p><a href="https://www.airport-technology.com/features/how-bad-are-private-jets-for-the-environment/">Airport Technology</a> — Private jet emissions data</p>
+    <p><a href="https://e360.yale.edu/digest/private-jet-emissions">Yale E360</a> — Private jet emissions rose 46% in five years</p>
+    <p><a href="https://earth.org/data_visualization/the-anti-plastic-straw-phenomenon/">Earth.Org</a> — The anti-plastic-straw phenomenon</p>
+    <p><a href="https://ourworldindata.org/grapher/global-plastics-production">Our World in Data</a> — Global plastic production data</p>
+    <p><a href="https://www.rollingstone.com/culture/culture-news/kardashian-los-angeles-county-drought-water-limits-las-virgenes-1234579804/">Rolling Stone, 2022</a> — Kardashian water usage during California drought</p>
+    <p><a href="https://clear.ucdavis.edu/blog/big-oil-distracts-their-carbon-footprint-tricking-you-focus-yours">UC Davis CLEAR Center</a> — BP's carbon footprint marketing campaign</p>
+    <p><a href="https://due.com/the-new-american-dream-why-millennials-and-gen-z-cant-afford-homes/">Due.com</a> — Housing affordability crisis data</p>
+    <p><a href="https://nationalmortgageprofessional.com/news/gen-z-hit-hardest-housing-costs-squeeze-us-households">NMP</a> — Gen Z homeownership rates</p>
+    <p><a href="https://www.studyfinds.com/worlds-richest-destroying-the-planet/">StudyFinds, 2026</a> — Richest 10% causing $5.7T in annual environmental damage</p>
+  </div>
+
+</article>
