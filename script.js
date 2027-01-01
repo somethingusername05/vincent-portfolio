@@ -38,7 +38,7 @@ if (search) {
     const ask = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     let n = 0;
     cards.forEach((c, i) => {
-      const show = (state.type === 'all' || c.dataset.cat === state.type) && (!topic.value || c.querySelector('.topic').textContent === topic.value) && ask.every(w => words[i].includes(w));
+      const show = (state.type === 'all' || c.dataset.cat.split(' ').includes(state.type)) && (!topic.value || c.querySelector('.topic').textContent === topic.value) && ask.every(w => words[i].includes(w));
       c.hidden = !show;
       if (show) n++;
     });
